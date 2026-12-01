@@ -34,26 +34,44 @@ let lastNumber = 0
 /** Початковий стан черги з вкладених замовлень, як їх повертає loadOrders(). */
 export function createInitialState(orders) {
   lastNumber = Math.max(...orders.map((order) => order.number))
-  return { orders }
+  return {
+    orders,
+    lastNumber: Math.max(0, ...orders.map((order) => order.number)),
+  }
 }
 
 export function queueReducer(state, action) {
   switch (action.type) {
     case 'order_placed': {
-      lastNumber += 1
+      const number = state.lastNumber + 1
       const order = {
         ...action.order,
-        number: lastNumber,
+        number: number,
         status: 'new',
         items: action.order.items.map((item) => ({ ...item, done: false })),
       }
-      return { ...state, orders: [...state.orders, order] }
+      return {
+        ...state,
+        lastNumber: number,
+        orders: [...state.orders, order],
+      }
     }
     case 'item_toggled': {
-      const order = state.orders.find((o) => o.id === action.orderId)
-      const item = order.items.find((i) => i.id === action.itemId)
-      item.done = !item.done
-      return { ...state, orders: [...state.orders] }
+      return {
+        ...state,
+        orders: state.orders.map((order) =>
+          order.id !== action.orderId
+            ? order
+            : {
+                ...order,
+                items: order.items.map((item) =>
+                  item.id !== action.itemId
+                    ? item
+                    : { ...item, done: !item.done },
+                ),
+              },
+        ),
+      }
     }
     case 'order_advanced': {
       return {
@@ -66,9 +84,10 @@ export function queueReducer(state, action) {
       }
     }
     case 'order_cancelled': {
-      const index = state.orders.findIndex((o) => o.id === action.orderId)
-      state.orders.splice(index, 1)
-      return { ...state, orders: [...state.orders] }
+      return {
+        ...state,
+        orders: state.orders.filter((order) => order.id !== action.orderId),
+      }
     }
     case 'customer_renamed': {
       const order = state.orders.find(
