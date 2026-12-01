@@ -50,7 +50,6 @@ function updateItem(state, itemId, update) {
 }
 
 export function draftReducer(state, action) {
-  console.log('draftReducer', state, action)
   switch (action.type) {
     case 'customer_changed':
       return { ...state, customerName: action.name }
