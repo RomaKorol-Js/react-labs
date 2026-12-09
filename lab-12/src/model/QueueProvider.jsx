@@ -6,28 +6,25 @@
  * Поки що кидає помилку. Вимоги — у тестах tests/QueueProvider.test.jsx.
  */
 
-import { useReducer } from 'react'
+import { useState } from 'react'
+import { createStore } from 'zustand'
 import { loadOrders } from '../data/orders.js'
 import { createInitialState, queueReducer } from './queueReducer.js'
 import { createHistory, withUndo } from './withUndo.js'
-import { QueueContext, QueueDispatchContext } from './queueContext.js'
+import { QueueContext } from './queueContext.js'
 
 const undoableQueue = withUndo(queueReducer)
 
 export default function QueueProvider({ children }) {
-  const [history, dispatch] = useReducer(undoableQueue, null, () =>
-    createHistory(createInitialState(loadOrders())),
+  const [store] = useState(() =>
+    createStore((set) => ({
+      history: createHistory(createInitialState(loadOrders())),
+      dispatch: (action) =>
+        set((state) => ({
+          history: undoableQueue(state.history, action),
+        })),
+    })),
   )
 
-  const queueContextValue = {
-    queue: history.present,
-    canUndo: !!history.past.length,
-    canRedo: !!history.future.length,
-  }
-
-  return (
-    <QueueContext value={queueContextValue}>
-      <QueueDispatchContext value={dispatch}>{children}</QueueDispatchContext>
-    </QueueContext>
-  )
+  return <QueueContext value={store}>{children}</QueueContext>
 }
