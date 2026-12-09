@@ -16,19 +16,25 @@
  * tests/queueContext.test.jsx і tests/QueueProvider.test.jsx.
  */
 
-import { createContext, useContext } from 'react'
+import { createContext, use } from 'react'
 
 export const QueueContext = createContext(null)
 export const QueueDispatchContext = createContext(null)
 
 /** { queue, canUndo, canRedo } з найближчого QueueProvider. */
 export function useQueue() {
-  const context = useContext(QueueContext)
+  const context = use(QueueContext)
+  if (context === null) {
+    throw new Error('useQueue must be used within a QueueProvider')
+  }
   return context
 }
 
 /** dispatch ред'юсера черги з найближчого QueueProvider. */
 export function useQueueDispatch() {
-  const dispatch = useContext(QueueDispatchContext)
+  const dispatch = use(QueueDispatchContext)
+  if (dispatch === null) {
+    throw new Error('useQueueDispatch must be used within a QueueProvider')
+  }
   return dispatch
 }

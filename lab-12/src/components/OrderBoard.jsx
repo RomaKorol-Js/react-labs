@@ -1,8 +1,7 @@
-import { useContext } from 'react'
 import { selectColumn } from '../model/queueReducer.js'
 import OrderCard from './OrderCard.jsx'
 import OrderColumn from './OrderColumn.jsx'
-import { QueueContext } from '../model/queueContext.js'
+import { useQueue } from '../model/queueContext.js'
 
 const columns = [
   { status: 'new', title: 'Нові' },
@@ -12,8 +11,7 @@ const columns = [
 ]
 
 export default function OrderBoard({ onOpen }) {
-  // const history = useContext(QueueDispatchContext)
-  const { queue } = useContext(QueueContext)
+  const { queue } = useQueue()
   return (
     <div className="board">
       {columns.map(({ status, title }) => {
