@@ -5,6 +5,7 @@
  *
  * Поки що кидає помилку. Вимоги — у тестах tests/QueuePanel.test.jsx.
  */
+
 export default function QueuePanel() {
   throw new Error('Not implemented: QueuePanel')
 }
