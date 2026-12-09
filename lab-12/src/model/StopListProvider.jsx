@@ -21,8 +21,6 @@ export default function StopListProvider({ children }) {
   }
 
   return (
-    <StopListContext value={{ stopped, toggle }}>
-      {children}
-    </StopListContext>
+    <StopListContext value={{ stopped, toggle }}>{children}</StopListContext>
   )
 }

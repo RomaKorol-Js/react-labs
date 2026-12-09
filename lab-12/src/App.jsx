@@ -1,6 +1,6 @@
 import OrderComposer from './components/OrderComposer.jsx'
 import QueuePanel from './components/QueuePanel.jsx'
-import StopList from './components/stopList.jsx'
+import StopList from './components/StopList.jsx'
 import QueueProvider from './model/QueueProvider.jsx'
 import StopListProvider from './model/StopListProvider.jsx'
 

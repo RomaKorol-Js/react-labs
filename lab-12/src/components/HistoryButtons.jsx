@@ -25,7 +25,9 @@ export default function HistoryButtons() {
       <button
         ref={undoRef}
         type="button"
-        onClick={() => press(() => dispatch({ type: 'undo' }), undoRef, redoRef)}
+        onClick={() =>
+          press(() => dispatch({ type: 'undo' }), undoRef, redoRef)
+        }
         disabled={!canUndo}
       >
         Скасувати дію
@@ -33,7 +35,9 @@ export default function HistoryButtons() {
       <button
         ref={redoRef}
         type="button"
-        onClick={() => press(() => dispatch({ type: 'redo' }), redoRef, undoRef)}
+        onClick={() =>
+          press(() => dispatch({ type: 'redo' }), redoRef, undoRef)
+        }
         disabled={!canRedo}
       >
         Повторити дію
