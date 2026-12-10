@@ -3,7 +3,6 @@ import Poster from '../../shared/components/Poster.jsx'
 import { movies } from '../../shared/data/movies.js'
 
 export default function MoviesPage() {
-  
   return (
     <>
       <h1>Афіша</h1>
