@@ -6,10 +6,15 @@ import { findSession, halls } from '../../shared/data/sessions.js'
 import { bookSeats, useTakenSeats } from '../../shared/data/tickets.js'
 import { formatDateTime, plural } from '../../shared/utils/format.js'
 import SeatMap from './SeatMap.jsx'
+import { useNavigate, useParams } from 'react-router'
 
 // Бронювання місць на сеанс. Зараз id сеансу сторінка отримує через проп
 // sessionId; у §4.5 вона має брати його з адреси сторінки.
-export default function BookingPage({ sessionId }) {
+export default function BookingPage() {
+  const { sessionId } = useParams()
+
+  const navigation = useNavigate()
+
   const user = useUser()
   const taken = useTakenSeats(sessionId)
   const [chosen, setChosen] = useState([])
@@ -28,6 +33,7 @@ export default function BookingPage({ sessionId }) {
 
   function handleBook() {
     bookSeats(user.email, session.id, chosen)
+    navigation('/account/tickets')
     // §4.5: після бронювання — перехід у «Мої квитки».
   }
 
